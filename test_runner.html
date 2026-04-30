@@ -1,0 +1,134 @@
+<!DOCTYPE html><html><body><iframe width='800' height='600' srcdoc='<script async src=&quot;https://www.googletagmanager.com/gtag/js?id=G-L7856P3VNT&quot;></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag(&apos;js&apos;, new Date());
+
+  gtag(&apos;config&apos;, &apos;G-L7856P3VNT&apos;);
+</script><!DOCTYPE html>
+<html lang=&quot;en-us&quot;>
+  <head>
+    <base href=&quot;https://rawcdn.githack.com/genizy/google-class/98d73056bfa9d476eb9fb3df8eaf418fba6d6f01/bad-parenting/&quot;>
+    <meta charset=&quot;utf-8&quot;>
+    <meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=utf-8&quot;>
+    <title>Unity WebGL Player | Bad Parenting 1</title>
+    <link rel=&quot;shortcut icon&quot; href=&quot;TemplateData/favicon.ico&quot;>
+    <link rel=&quot;stylesheet&quot; href=&quot;TemplateData/style.css&quot;>
+    <style>
+      html,
+      body {
+          margin: 0;
+          padding: 0;
+          overflow: hidden;
+          height: 100%;
+          width: 100%;
+      }
+
+      #unity-container {
+          width: 100%;
+          height: 100%;
+          position: fixed;
+          top: 0;
+          left: 0;
+      }
+  #sidebarad1,
+#sidebarad2 {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 160px;
+  height: 600px;
+  padding: 0;
+  margin: 0;
+  z-index: 999999;
+}
+#sidebarad1 {
+  left: 0;
+}
+#sidebarad2 {
+  right: 0;
+}
+.sidebar-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+  z-index: 10;
+}
+.sidebar-frame {
+  width: 160px;
+  height: 600px;
+  border: none;
+  display: block;
+}
+</style>
+  </head>
+  <body>
+    <div id=&quot;unity-container&quot; class=&quot;unity-desktop&quot;>
+      <canvas id=&quot;unity-canvas&quot; width=960 height=600 tabindex=&quot;-1&quot;></canvas>
+      <div id=&quot;unity-loading-bar&quot;>
+        <div id=&quot;unity-logo&quot;></div>
+        <div id=&quot;unity-progress-bar-empty&quot;>
+          <div id=&quot;unity-progress-bar-full&quot;></div>
+        </div>
+      </div>
+    </div>
+    <script>
+
+      var container = document.querySelector(&quot;#unity-container&quot;);
+      var canvas = document.querySelector(&quot;#unity-canvas&quot;);
+      var loadingBar = document.querySelector(&quot;#unity-loading-bar&quot;);
+      var progressBarFull = document.querySelector(&quot;#unity-progress-bar-full&quot;);
+
+
+      var loaderUrl = &quot;Build/Build.loader.js&quot;;
+      var config = {
+        dataUrl: &quot;Build/Build.data&quot;,
+        frameworkUrl: &quot;Build/Build.framework.js&quot;,
+        codeUrl: &quot;Build/Build.wasm&quot;,
+        streamingAssetsUrl: &quot;StreamingAssets&quot;,
+        companyName: &quot;twoootwo&quot;,
+        productName: &quot;Bad Parenting 1&quot;,
+        productVersion: &quot;1.0&quot;,
+        showBanner: false,
+      };
+
+      loadingBar.style.display = &quot;block&quot;;
+
+      var script = document.createElement(&quot;script&quot;);
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          progressBarFull.style.width = 100 * progress + &quot;%&quot;;
+        }).then((unityInstance) => {
+          loadingBar.style.display = &quot;none&quot;;
+        }).catch((message) => {
+          alert(message);
+        });
+      };
+            function resizeCanvas() {
+                canvas.height = window.innerHeight;
+                canvas.width = window.innerWidth;
+                setTimeout(resizeCanvas, 1000);
+            }
+            resizeCanvas();
+      document.body.appendChild(script);
+
+    </script>
+  <div id=&quot;sidebarad1&quot;>
+  <div class=&quot;sidebar-close&quot; onclick=&quot;this.parentElement.style.display=&apos;none&apos;&quot;>✕</div>
+</div>
+<div id=&quot;sidebarad2&quot;>
+  <div class=&quot;sidebar-close&quot; onclick=&quot;this.parentElement.style.display=&apos;none&apos;&quot;>✕</div>
+</div>
+</body>
+</html>
+'></iframe></body></html>
